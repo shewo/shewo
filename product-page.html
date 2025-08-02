@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shewo Products</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 40px;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .product-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .product-description {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        .product-price {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 20px;
+        }
+        .buy-now-btn {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        .buy-now-btn:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Shewo Product Collection</h1>
+        
+        <div class="products-grid">
+            <!-- Product 1 - Issues: href="#", inconsistent button text -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x200/4CAF50/white?text=Wireless+Headphones" alt="Wireless Headphones" class="product-image">
+                <div class="product-name">Premium Wireless Headphones</div>
+                <div class="product-description">High-quality wireless headphones with noise cancellation and 30-hour battery life.</div>
+                <div class="product-price">$129.99</div>
+                <button class="buy-now-btn" onclick="buyProduct(this.closest('.product-card'))">Buy Now</button>
+            </div>
+
+            <!-- Product 2 - Issues: href="#", inconsistent button text with &nbsp; -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x200/FF9800/white?text=Smart+Watch" alt="Smart Watch" class="product-image">
+                <div class="product-name">Smart Fitness Watch</div>
+                <div class="product-description">Track your fitness goals with this advanced smartwatch featuring heart rate monitoring and GPS.</div>
+                <div class="product-price">$199.95</div>
+                <button class="buy-now-btn" onclick="buyProduct(this.closest('.product-card'))">Buy Now</button>
+            </div>
+
+            <!-- Product 3 - Issues: href="#", inconsistent button text -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x200/9C27B0/white?text=Bluetooth+Speaker" alt="Bluetooth Speaker" class="product-image">
+                <div class="product-name">Portable Bluetooth Speaker</div>
+                <div class="product-description">Crystal clear sound in a compact design. Perfect for outdoor adventures and home use.</div>
+                <div class="product-price">$79.99</div>
+                <button class="buy-now-btn" onclick="buyProduct(this.closest('.product-card'))">Buy Now</button>
+            </div>
+
+            <!-- Product 4 - Issues: href="#", inconsistent button text -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x200/F44336/white?text=Gaming+Mouse" alt="Gaming Mouse" class="product-image">
+                <div class="product-name">Professional Gaming Mouse</div>
+                <div class="product-description">High-precision gaming mouse with customizable RGB lighting and programmable buttons.</div>
+                <div class="product-price">$59.99</div>
+                <button class="buy-now-btn" onclick="buyProduct(this.closest('.product-card'))">Buy Now</button>
+            </div>
+
+            <!-- Product 5 - Issues: href="#", inconsistent button text -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x200/2196F3/white?text=Laptop+Stand" alt="Laptop Stand" class="product-image">
+                <div class="product-name">Adjustable Laptop Stand</div>
+                <div class="product-description">Ergonomic laptop stand with adjustable height and angle for better posture and comfort.</div>
+                <div class="product-price">$34.95</div>
+                <button class="buy-now-btn" onclick="buyProduct(this.closest('.product-card'))">Buy Now</button>
+            </div>
+
+            <!-- Product 6 - Issues: href="#", inconsistent button text -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x200/607D8B/white?text=USB+Hub" alt="USB Hub" class="product-image">
+                <div class="product-name">7-Port USB Hub</div>
+                <div class="product-description">Expand your connectivity with this sleek 7-port USB hub featuring fast data transfer speeds.</div>
+                <div class="product-price">$24.99</div>
+                <button class="buy-now-btn" onclick="buyProduct(this.closest('.product-card'))">Buy Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Function to extract product information and redirect to billing page
+        function buyProduct(productCard) {
+            // Extract product information from the card
+            const productName = productCard.querySelector('.product-name').textContent;
+            const productPrice = productCard.querySelector('.product-price').textContent;
+            const productImage = productCard.querySelector('.product-image').src;
+            
+            // Create URL parameters
+            const params = new URLSearchParams({
+                name: productName,
+                price: productPrice,
+                image: productImage
+            });
+            
+            // Redirect to billing page with product information
+            window.location.href = `billing.html?${params.toString()}`;
+        }
+    </script>
+</body>
+</html>
